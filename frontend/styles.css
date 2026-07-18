@@ -1,0 +1,236 @@
+/* ---- Design tokens -------------------------------------------------
+   Palette:  paper #F7F5F0, ink #1C2321, line #D8D3C7,
+             accent (stamp green) #2F5D50, warn (brick) #A13D2F
+   Type:     IBM Plex Mono (numbers, labels, structure) +
+             IBM Plex Sans (body / longer text)
+   Motif:    the CRM as a physical ledger — hairline rules, ink-stamp
+             status badges, row numbers, no drop shadows or gradients.
+------------------------------------------------------------------- */
+
+:root {
+  --paper: #F7F5F0;
+  --surface: #FFFFFF;
+  --ink: #1C2321;
+  --ink-soft: #5B6560;
+  --line: #D8D3C7;
+  --accent: #2F5D50;
+  --accent-soft: #E4ECE9;
+  --warn: #A13D2F;
+  --warn-soft: #F3E4E1;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14px;
+}
+
+button, input { font-family: inherit; font-size: inherit; }
+
+.shell {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+}
+
+/* ---- Sidebar --------------------------------------------------- */
+
+.sidebar {
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+
+.brand-mark {
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.brand-title { font-weight: 600; letter-spacing: 0.02em; }
+.brand-sub { font-size: 11px; color: var(--ink-soft); }
+
+.nav { display: flex; flex-direction: column; gap: 2px; padding: 0 12px; }
+
+.nav-item {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  text-align: left;
+  border: none;
+  background: none;
+  color: var(--ink-soft);
+  padding: 10px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.nav-index { font-family: var(--mono); font-size: 11px; color: var(--line); }
+
+.nav-item:hover { background: var(--accent-soft); color: var(--ink); }
+.nav-item.is-active { background: var(--accent-soft); color: var(--accent); }
+.nav-item.is-active .nav-index { color: var(--accent); }
+
+.sidebar-foot {
+  margin-top: auto;
+  padding: 12px 20px 0;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+/* ---- Topbar ------------------------------------------------------ */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--line);
+  gap: 16px;
+}
+
+.search {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 6px;
+  padding: 9px 12px;
+  width: 280px;
+}
+.search:focus { outline: none; border-color: var(--accent); }
+
+.topbar-actions { display: flex; gap: 10px; }
+
+.btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 9px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+}
+.btn:hover { border-color: var(--accent); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-primary:hover { opacity: 0.92; }
+.btn-ghost { color: var(--ink-soft); }
+
+/* ---- Content view -------------------------------------------------- */
+
+.view { padding: 24px 28px; }
+
+table.ledger {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+table.ledger th {
+  text-align: left;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--ink);
+  padding: 8px 12px;
+}
+table.ledger td {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+table.ledger tbody tr:hover { background: var(--surface); }
+table.ledger .row-index { font-family: var(--mono); color: var(--line); width: 32px; }
+table.ledger .amount { font-family: var(--mono); }
+
+/* ---- Stamp badge (signature element) ------------------------------ */
+
+.stamp {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  transform: rotate(-2deg);
+}
+.stamp-active, .stamp-open   { color: var(--accent); }
+.stamp-won                   { color: var(--accent); }
+.stamp-archived, .stamp-lost { color: var(--warn); }
+
+.empty-state {
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 48px;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+/* ---- Task rows -------------------------------------------------- */
+
+.task-row { display: flex; align-items: center; gap: 12px; padding: 12px 4px; border-bottom: 1px solid var(--line); }
+.task-row.done { opacity: 0.5; text-decoration: line-through; }
+
+/* ---- Modal -------------------------------------------------------- */
+
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(28, 35, 33, 0.35);
+  display: flex; align-items: center; justify-content: center;
+}
+.modal-backdrop.hidden { display: none; }
+.modal {
+  background: var(--surface); border-radius: 10px; width: 420px;
+  max-width: calc(100vw - 32px); border: 1px solid var(--line);
+}
+.modal-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 20px; border-bottom: 1px solid var(--line); font-weight: 600;
+}
+.modal-close { border: none; background: none; font-size: 20px; cursor: pointer; color: var(--ink-soft); }
+.modal-body { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.modal-body label { font-size: 12px; color: var(--ink-soft); display: flex; flex-direction: column; gap: 4px; }
+.modal-body input, .modal-body select, .modal-body textarea {
+  border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font-family: var(--sans);
+}
+.modal-body textarea { resize: vertical; min-height: 60px; }
+
+/* ---- Toast ---------------------------------------------------------- */
+
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 8px;
+  font-size: 13px; max-width: 420px;
+}
+.toast.hidden { display: none; }
+.toast a { color: #9FD8C6; }

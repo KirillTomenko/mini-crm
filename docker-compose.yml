@@ -1,0 +1,19 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+      - "8765:8765"   # OAuth2 redirect callback (see google_integration/google_auth.py)
+    volumes:
+      # Mount source for uvicorn --reload to pick up changes without
+      # rebuilding the image or restarting the container by hand.
+      - ./backend:/app
+      - ./frontend:/app/frontend
+      - ./data:/app/data   # put client_secret.json here — it's how a host
+                            # file becomes reachable inside the container
+    environment:
+      - PYTHONUNBUFFERED=1
+      - OAUTH_REDIRECT_PORT=8765
+    restart: unless-stopped
